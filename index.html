@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Салон красоты «Лотос»</title>
+<meta name="claude:search" content="Одностраничный сайт салона красоты «Лотос»: услуги и цены на стрижки, маникюр и наращивание ногтей, мастера, форма записи и контакты. Мягкий пастельный дизайн с арками. Шаблон сайта для парикмахерской или бьюти-студии.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7EDEC; --surface:#FFFAF9; --ink:#2A1A2E; --muted:#6E5A70;
+  --rose:#C2587A; --rose-ink:#FFFFFF; --sage:#A9BBA3; --line:#E3CFD0;
+  --serif:"Cormorant","Times New Roman",serif; --sans:"Manrope",system-ui,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#1E1422;--surface:#2A1D2F;--ink:#F6E8EA;--muted:#C4AEC6;--rose:#E58AA8;--rose-ink:#2A1A2E;--sage:#6F8A6B;--line:#443349;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#1E1422;--surface:#2A1D2F;--ink:#F6E8EA;--muted:#C4AEC6;--rose:#E58AA8;--rose-ink:#2A1A2E;--sage:#6F8A6B;--line:#443349;color-scheme:dark}
+html{height:100%;scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.logo{font:500 28px var(--serif);text-decoration:none;letter-spacing:.02em}
+nav{display:flex;gap:26px;font-size:15px}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+.btn{display:inline-block;background:var(--rose);color:var(--rose-ink);border:0;border-radius:999px;padding:14px 28px;font:600 16px var(--sans);text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.07)}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:48px 0 88px}
+h1{font:400 clamp(46px,7vw,84px)/1.02 var(--serif);margin:0 0 24px;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--rose)}
+.hero p{max-width:30em;color:var(--muted);margin:0 0 32px}
+.arches{position:relative;height:420px}
+.arch{position:absolute;border-radius:999px 999px 0 0;bottom:0}
+.a1{left:0;width:56%;height:100%;background:var(--rose)}
+.a2{right:0;width:40%;height:74%;background:var(--sage)}
+.a3{left:14%;width:28%;height:56%;background:var(--surface);bottom:0}
+section{padding:72px 0;border-top:1px solid var(--line)}
+h2{font:400 clamp(34px,4.5vw,52px)/1.1 var(--serif);margin:0 0 36px}
+.price-group{display:grid;grid-template-columns:200px 1fr;gap:12px 40px;padding:28px 0;border-bottom:1px solid var(--line)}
+.price-group:first-of-type{padding-top:0}
+.price-group h3{font:500 26px var(--serif);margin:0}
+.price-group ul{list-style:none;margin:0;padding:0}
+.price-group li{display:flex;justify-content:space-between;gap:16px;padding:7px 0}
+.price-group li span:last-child{white-space:nowrap;font-weight:600}
+.team{display:grid;grid-template-columns:minmax(0,520px);gap:32px}
+.person{border-left:3px solid var(--sage);padding-left:18px}
+.person h3{font:500 26px var(--serif);margin:0 0 2px}
+.person p{margin:0;color:var(--muted);font-size:15px}
+.book{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+form{display:grid;gap:16px}
+label{display:grid;gap:6px;font-size:14px;color:var(--muted);font-weight:500}
+input,select{font:400 16px var(--sans);padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);width:100%}
+.ok{display:none;padding:18px 20px;border-radius:14px;background:var(--surface);border:1px solid var(--sage)}
+.ok.show{display:block}
+.contacts p{margin:0 0 14px}
+.contacts b{font-weight:600}
+footer{padding:32px 0 48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media (max-width:780px){
+  nav{display:none}
+  .hero,.book{grid-template-columns:1fr}
+  .arches{height:300px}
+  .price-group{grid-template-columns:1fr;gap:8px}
+  .team{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="#top">Лотос</a>
+    <nav>
+      <a href="#uslugi">Услуги</a>
+      <a href="#mastera">Мастер</a>
+      <a href="#zapis">Запись</a>
+      <a href="#kontakty">Контакты</a>
+    </nav>
+    <a class="btn" href="#zapis">Записаться</a>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <h1>Красота без спешки, <em>с заботой</em> о деталях</h1>
+        <p>Студия для тех, кто хочет выйти от мастера с причёской, которая сохраняет форму и через два месяца. Стрижки для всей семьи, маникюр и наращивание ногтей в одном месте.</p>
+        <a class="btn" href="#zapis">Выбрать время</a>
+        <a class="btn" style="background:transparent;color:var(--ink);border:1px solid var(--ink);margin-left:8px" href="https://max.ru/u/f9LHodD0cOIXgONEhp2RXHtfW3F8BsXlTbFGHGM7cYgXd2emoC7o1wG_eTs" target="_blank" rel="noopener">Написать в Max</a>
+      </div>
+      <div class="arches" aria-hidden="true">
+        <div class="arch a1"></div>
+        <div class="arch a2"></div>
+        <div class="arch a3"></div>
+      </div>
+    </div>
+
+    <section id="uslugi">
+      <h2>Услуги и цены</h2>
+      <div class="price-group">
+        <h3>Ногти</h3>
+        <ul>
+          <li><span>Наращивание ногтей</span><span>2 500 ₽</span></li>
+          <li><span>Покрытие гель-лак</span><span>2 000 ₽</span></li>
+          <li><span>Маникюр без покрытия</span><span>500 ₽</span></li>
+        </ul>
+      </div>
+      <div class="price-group">
+        <h3>Волосы</h3>
+        <ul>
+          <li><span>Стрижка мужская</span><span>500 ₽</span></li>
+          <li><span>Стрижка женская</span><span>500 ₽</span></li>
+          <li><span>Стрижка детская</span><span>400 ₽</span></li>
+          <li><span>Подравнивание кончиков</span><span>200 ₽</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="mastera">
+      <h2>Мастер</h2>
+      <div class="team">
+        <div class="person"><h3>Мария Вольхина</h3><p>Мастер ногтевого сервиса и парикмахер-универсал. Опыт работы 12 лет.</p></div>
+      </div>
+    </section>
+
+    <section id="zapis">
+      <div class="book">
+        <div>
+          <h2>Запись</h2>
+          <p style="color:var(--muted);max-width:26em">Заполните форму, и мы подготовим готовое сообщение. Вам останется отправить его нам в Max. Или просто позвоните: <a href="tel:+79136915391">+7 (913) 691-53-91</a>.</p>
+        </div>
+        <div>
+          <form id="f" novalidate>
+            <label>Имя<input name="name" required autocomplete="name"></label>
+            <label>Телефон<input name="phone" type="tel" required autocomplete="tel" placeholder="+7"></label>
+            <label>Услуга
+              <select name="service">
+                <option>Стрижка</option><option>Маникюр</option><option>Покрытие гель-лак</option><option>Наращивание ногтей</option>
+              </select>
+            </label>
+            <label>Желаемая дата<input name="date" type="date"></label>
+            <button class="btn" type="submit">Записаться</button>
+            <div class="ok" id="ok" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontakty" class="contacts">
+      <h2>Контакты</h2>
+      <p><b>Адрес:</b> Республика Алтай, село Черга, ул. Новая, 12/2</p>
+      <p><b>Телефон:</b> <a href="tel:+79136915391">+7 (913) 691-53-91</a></p>
+      <p><b>Мессенджер:</b> <a href="https://max.ru/u/f9LHodD0cOIXgONEhp2RXHtfW3F8BsXlTbFGHGM7cYgXd2emoC7o1wG_eTs" target="_blank" rel="noopener">написать в Max</a></p>
+      <p><b>Часы работы:</b> пн–пт с 10:00 до 18:00, сб и вс выходной</p>
+    </section>
+  </main>
+
+  <footer>© 2026 Салон красоты «Лотос»</footer>
+</div>
+<script>
+var MAX='https://max.ru/u/f9LHodD0cOIXgONEhp2RXHtfW3F8BsXlTbFGHGM7cYgXd2emoC7o1wG_eTs';
+var f=document.getElementById('f'), ok=document.getElementById('ok');
+(function(){var t=new Date();f.date.min=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');})();
+f.addEventListener('submit',function(e){
+  e.preventDefault();
+  var name=f.name.value.trim(), phone=f.phone.value.trim();
+  ok.className='ok show'; ok.textContent='';
+  if(!name||!phone){ok.textContent='Укажите имя и телефон, чтобы мы могли с вами связаться.';return;}
+  var msg='Здравствуйте! Хочу записаться в салон «Лотос».\nУслуга: '+f.service.value+(f.date.value?'\nЖелаемая дата: '+f.date.value.split('-').reverse().join('.'):'')+'\nМеня зовут '+name+', телефон '+phone+'.';
+  function show(copied){
+    ok.textContent='';
+    var p=document.createElement('p'); p.style.margin='0 0 10px';
+    p.textContent=(copied?'Сообщение скопировано. ':'')+'Откройте чат в Max и отправьте его нам, так заявка сразу попадёт к мастеру.';
+    var box=document.createElement('div'); box.style.cssText='white-space:pre-wrap;margin:0 0 12px;padding:12px;border-radius:10px;background:var(--bg)'; box.textContent=msg;
+    var a=document.createElement('a'); a.className='btn'; a.href=MAX; a.target='_blank'; a.rel='noopener'; a.textContent='Открыть чат в Max';
+    ok.append(p,box,a);
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(msg).then(function(){show(true)},function(){show(false)});}else{show(false);}
+});
+</script>
+</body>
+</html>
